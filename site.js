@@ -37,16 +37,16 @@ function setup(id){
  }
  box.oninput=render;render()
  }else if(id==='parallax'){
- box.innerHTML='<small>SYNTHETIC SCENE · 24 HEADS · 100 TRIALS</small><canvas width="900" height="320"></canvas><div class="controls"><label>Depth noise <input type="range" id="noise" min="0" max="20" value="5"><output id="no"></output></label><label>Vertical shift <input type="range" id="shift" min="0" max="20" value="8"><output id="px"></output></label></div><p>Lines show one reprojection assignment. Red pairs are wrong. A 10 px rejection gate removes distant matches. Mean F1 across the trials appears below.</p><div id="summary"></div>';
+ box.innerHTML='<small>SYNTHETIC SCENE · 24 HEADS · 100 TRIALS</small><canvas width="900" height="320"></canvas><div class="controls"><label>Depth noise <input type="range" id="noise" min="0" max="20" value="5"><output id="no"></output></label><label>Vertical shift <input type="range" id="shift" min="0" max="20" value="8"><output id="px"></output></label></div><p>Lines show one reprojection assignment. Red pairs are wrong. The gate below can remove distant matches. Mean F1 across the trials appears below.</p><div id="summary"></div>';
  function render(){
  const n=+$('#noise').value/100,b=+$('#shift').value;
  $('#no').textContent=Math.round(100*n)+'%';$('#px').textContent=b+' px';
- const s=scene(24,n,b,42,10),g=box.querySelector('canvas').getContext('2d');
+ const gate=Number($('#gate')?.value??10);const s=scene(24,n,b,42,gate),g=box.querySelector('canvas').getContext('2d');
  g.fillStyle='#111f31';g.fillRect(0,0,900,320);
  const pt=(o,j)=>[450+o.u*.78,(j?175:0)+o.w*.49];
  s.matches[1].forEach((j,i)=>{if(j>=0)path(g,[pt(s.A[i],0),pt(s.B[j],1)],s.B[j].id===i?'#86aeee88':'#ff603c',2)});
  [s.A,s.B].forEach((ar,k)=>{text(g,'CAM '+(k?'B':'A'),15,32+175*k,'white',21);ar.forEach(o=>dot(g,...pt(o,k),5,'#cbe6ff'))});
- const scores=run(24,n,b,42,100,10);$('#summary').innerHTML=bars([['Reprojection · 10 px gate',scores[1]],['3D distance · ungated',scores[2]]])
+ const scores=run(24,n,b,42,100,gate);$('#summary').innerHTML=bars([['Reprojection · '+(gate?gate+' px gate':'ungated'),scores[1]],['3D distance · ungated',scores[2]]])
  }box.oninput=render;render()
  }else if(id==='runsignal'){
  box.innerHTML='<small>HELD-OUT TEST · 9 PARTICIPANTS</small><div class="controls"><select id="condition" aria-label="Scenario"><option value="">All scenarios</option><option value="d2">Scale changes</option><option value="d1">Static background</option><option value="d3">Clothing changes</option><option value="d4">Lighting changes</option></select><button id="reset">Reset</button></div><div id="summary"></div><label>Combined model threshold shift<input type="range" min="-4" max="4" value="0" step=".05" id="margin"><output></output></label><div id="metrics"></div><p>Bars show running F1. Zero restores the validation threshold. Moving right makes the alert stricter. Jogging counts as a negative example.</p>';
@@ -72,17 +72,19 @@ function setup(id){
  }
 }
 function route(){
- const id=location.hash.slice(1);
+ const id=fragment();
+ if(id==='lab'){dlg.close();openLab();return}
+ lab.close();$('#share').hidden=id==='credits';
  if(!Object.hasOwn(projects,id)&&id!=='credits'){dlg.close();return}
  $('.studyfoot').hidden=id==='credits';
  if(id==='credits'){
  $('#crumb').textContent='Colophon';body.innerHTML='<h2>Sources & credits</h2><h3>Artwork</h3><p>The interactive head is a reference scan, not a likeness of Jawad. Point samples adapted from <a href="https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/LeePerrySmith">Infinite, 3D Head Scan by Lee Perry-Smith</a>, via three.js. <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Other diagrams are illustrations.</p><h3>Research</h3><p>Adapted T2 and ADC imagery and segmentation overlays use <a href="https://registry.opendata.aws/msd/">MSD Task05 Prostate</a>, Radboud University Medical Centre. Normalized, resized, cropped and overlaid. Adapted image material is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p><p>RunSignal uses scores from <a href="https://www.csc.kth.se/cvap/actions/">KTH Actions</a> (Schuldt, Laptev and Caputo, 2004). PARALLAX reports aggregate results on <a href="https://domedb.perception.cs.cmu.edu/">CMU Panoptic Studio</a>. Neither project redistributes footage here.</p><p>Personal, AI-assisted portfolio studies. Research only.</p><h3>Typography</h3><p><a href="assets/dmsans-license.txt">DM Sans</a> and <a href="assets/instrumentserif-license.txt">Instrument Serif</a> · SIL Open Font License.</p>';
  }else{
- const [tag,title,q,m,r,l,link]=projects[id];$('#crumb').textContent=tag;body.innerHTML='<h2>'+title+'</h2><p>'+q+'</p><div class="layout"><div class="demo"></div><div class="notes"><h3>Method</h3><p>'+m+'</p><h3>Results</h3><p>'+r+'</p><h3>Limitations</h3><p>'+l+'</p>'+(link?'<a class="primary" target="_blank" rel="noopener" href="'+link[1]+'">'+link[0]+external+'</a>':'')+'</div></div>';setup(id)
+ const [tag,title,q,m,r,l,link]=projects[id];$('#crumb').textContent=tag;body.innerHTML='<h2>'+title+'</h2><p>'+q+'</p><div class="layout"><div class="demo"></div><div class="notes"><h3>Method</h3><p>'+m+'</p><h3>Results</h3><p>'+r+'</p><h3>Limitations</h3><p>'+l+'</p>'+(link?'<a class="primary" target="_blank" rel="noopener" href="'+link[1]+'">'+link[0]+external+'</a>':'')+'</div></div>';setup(id);enhanceStudy(id)
  }
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0
 }
-function cycle(step){const keys=Object.keys(projects);location.hash=keys[(keys.indexOf(location.hash.slice(1))+4+step)%4]}
+function cycle(step){const keys=Object.keys(projects);location.hash=keys[(keys.indexOf(fragment())+4+step)%4]}
 $('#prevStudy').onclick=()=>cycle(-1);$('#nextStudy').onclick=()=>cycle(1);
 function exitStudy(){dlg.close();history.replaceState(null,'',location.href.split('#')[0])}
 $('#close').onclick=exitStudy;dlg.oncancel=exitStudy;dlg.onclick=e=>{if(e.target===dlg&&!e.target.matches(":hover"))exitStudy()};

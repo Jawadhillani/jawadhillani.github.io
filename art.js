@@ -30,7 +30,7 @@ function portrait(){
    const pos=Math.floor((X*cs+Z*sn)*18+110)+220*Math.floor((Y+d*.062)*18+110);
    if(d>zmap[pos])zmap[pos]=d;
  }
- c.fillStyle='#131615';
+ const night=document.documentElement.dataset.theme==='night';c.fillStyle=night?'#aaf4eb':'#131615';
  for(let i=0,k=0;i<cloud.length;i+=6,k+=4){
  const x=cloud[i]/6000,y=cloud[i+1]/6000,z=cloud[i+2]/6000,nx=cloud[i+3]/31000,ny=cloud[i+4]/31000,nz=cloud[i+5]/31000;
  const depth=-sn*x+cs*z,n=-sn*nx+cs*nz;
@@ -48,7 +48,7 @@ function portrait(){
  c.globalAlpha=Math.max(.08,Math.min(1,(.67-.52*light+.35*(1-n))*(1-fall*.47)));
  if(mode===2){
  if(Math.abs(Math.sin(y*17))>.48)continue;
- c.fillStyle=y>.92&&y<1.28?'#e04316':'#161917';c.globalAlpha=.88;
+ c.fillStyle=y>.92&&y<1.28?'#e04316':night?'#aaf4eb':'#161917';c.globalAlpha=.88;
  c.fillRect(xx,yy,sz*2.7,sz*1.35)
  }else if(mode===1){
  c.fillStyle=colors[Math.max(0,Math.min(63,Math.floor((depth+2.6)*12)))];
@@ -69,7 +69,7 @@ function portrait(){
  el.setAttribute('aria-valuenow',Math.round(a*180/Math.PI))
  }
  all('.modes button').forEach((btn,i)=>btn.onclick=()=>{mode=i;all('.modes button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));paint(angle)});
- function tick(t){if(!paused&&visible&&!document.querySelector('dialog[open]')&&!drag&&t-last>48){paint(Math.min(1.57,Math.max(-1.57,angle+.14*Math.sin(t*.00065))));last=t}requestAnimationFrame(tick)}
+ window.repaintHead=()=>paint(angle);function tick(t){if(!paused&&visible&&!document.querySelector('dialog[open]')&&!drag&&t-last>48){paint(Math.min(1.57,Math.max(-1.57,angle+.14*Math.sin(t*.00065))));last=t}requestAnimationFrame(tick)}
  function move(a){angle=Math.max(-1.57,Math.min(1.57,a));paint(angle)}
  el.onpointerdown=e=>{drag=true;start=e.clientX;el.setPointerCapture(e.pointerId)};
  el.onpointermove=e=>{if(drag){move(angle+(e.clientX-start)*.009);start=e.clientX}};
