@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en" data-theme="night"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jawad Hillani — Computer Vision & Medical AI</title>
 <link rel="canonical" href="https://jawadhillani.github.io/">
@@ -8,8 +8,8 @@
 <meta property="og:image" content="https://jawadhillani.github.io/preview.jpg">
 <meta property="og:url" content="https://jawadhillani.github.io/">
 <meta name="description" content="Jawad Hillani’s research portfolio. Interactive experiments in medical segmentation, multimodal learning, 3D vision and motion analysis.">
-<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="lab.css?v=3"><script>try{if(localStorage.jhTheme==='night')document.documentElement.dataset.theme='night'}catch{}</script></head>
+<link rel="icon" href="assets/mark.svg?v=4"><link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lab.css?v=4"><link rel="stylesheet" href="home.css?v=4"><script>try{if(localStorage.jhTheme==='day')document.documentElement.dataset.theme='day'}catch{}</script></head>
 <body id="top">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
@@ -17,39 +17,44 @@
 <symbol id="dl" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
 <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.13c-3.21.7-3.89-1.37-3.89-1.37-.52-1.33-1.27-1.68-1.27-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.2 1.76 1.2 1.03 1.76 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.56-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.12-3.04 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.64 1.58.24 2.75.12 3.04.74.8 1.19 1.83 1.19 3.09 0 4.43-2.7 5.4-5.26 5.69.42.36.78 1.06.78 2.14v3.14c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .7Z"/></symbol>
 </defs></svg>
-<header class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="34">Jawad Hillani</a>
+<header class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg?v=4" alt="" width="34">Jawad Hillani</a>
 <nav><a href="#research">Research</a><a href="#lab">3D Lab</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <div class="topActions"><button id="theme" aria-label="Toggle dark theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg></button><a class="cv" href="Jawad_Hillani_CV.pdf" download="Jawad_Hillani_CV.pdf">Download CV <svg><use href="#dl"/></svg></a></div></header>
 <main>
 <section class="hero wrap">
 <div class="intro">
-<div class="label status"><i></i> Available for research internships · 2027</div>
+<div class="label status"><i></i> Open to research internships · 2027</div>
 <h1>Jawad <em>Hillani</em><span>.</span></h1>
 <h2>Computer vision <em>&amp;</em> medical AI</h2>
-<p>I study how vision models learn from medical scans and video, and what their mistakes reveal. I’m a master’s student at UPEC, based near Paris.</p>
-<div class="actions"><a class="primary" href="#research">Explore research <svg><use href="#down"/></svg></a><a href="https://github.com/Jawadhillani" target="_blank" rel="noopener"><svg><use href="#git"/></svg>GitHub<svg class="mini"><use href="#out"/></svg></a></div>
+<p>I’m a master’s student at UPEC near Paris. I study where vision models fail, from MRI segmentation to motion detection.</p>
+<div class="actions"><a class="primary" href="#research">View research <svg><use href="#down"/></svg></a><a href="https://github.com/Jawadhillani" target="_blank" rel="noopener"><svg><use href="#git"/></svg>GitHub<svg class="mini"><use href="#out"/></svg></a></div>
 </div>
-<figure><a id="expand" href="#lab"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg>Open 3D lab</a><canvas id="portrait" width="1240" height="1060" tabindex="0" role="slider" aria-label="Rotate the 3D reference head" aria-valuemin="-90" aria-valuemax="90" aria-valuenow="-42"></canvas>
-<figcaption><div class="modes" aria-label="Point cloud rendering"><button aria-pressed="true">Points</button><button aria-pressed="false">Depth</button><button aria-pressed="false">Contours</button></div><button id="rotate" aria-label="Pause rotation">Ⅱ</button></figcaption>
+<figure aria-label="Interactive reference scan">
+<div class="readout label"><span id="angle"></span><span>Rotation</span></div>
+<canvas id="portrait" width="1240" height="1060" tabindex="0" role="slider" aria-label="Rotate the 3D reference head" aria-valuemin="-90" aria-valuemax="90" aria-valuenow="-42"></canvas>
+<figcaption><a id="expand" href="#lab"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg>Open 3D lab</a><div class="modes" aria-label="Point cloud rendering"><button aria-pressed="true">Point cloud</button><button aria-pressed="false">Depth</button><button aria-pressed="false">Contours</button></div><button id="rotate" aria-label="Pause rotation">Ⅱ</button></figcaption>
 <span class="hint label">↔ &nbsp; Drag to rotate</span></figure>
 </section>
 <section class="wrap block" id="research">
-<div class="heading"><h2>Selected research<sup>04</sup></h2><div class="filters" aria-label="Filter research"><button aria-pressed="true" data-filter="all">All</button><button aria-pressed="false" data-filter="medical">Medical AI</button><button aria-pressed="false" data-filter="vision">Computer vision</button></div></div>
-<div class="cards">
-<a id="syn" href="#synapse" data-cat="medical"><div class="art"><canvas width="1120" height="620"></canvas><span>01 / MRI SEGMENTATION</span><b>↗</b></div><div class="caption"><h3>SYNAPSE</h3><span>PyTorch · Mixture of experts</span></div><p>Can two anatomical regions share a network without one losing accuracy?</p></a>
-<a id="par" href="#parallax" data-cat="vision"><div class="art"><canvas width="1120" height="620"></canvas><span>02 / 3D VISION</span><b>↗</b></div><div class="caption"><h3>PARALLAX</h3><span>PyTorch · Camera geometry</span></div><p>When does better depth estimation help two cameras match the same person?</p></a>
-<a id="liv" href="#liverdistill" data-cat="medical"><div class="art"><canvas width="1120" height="620"></canvas><span>03 / MULTIMODAL LEARNING</span><b>↗</b></div><div class="caption"><h3>LiverDistill</h3><span>PyTorch · Distillation</span></div><p>Can a model learn from blood tests during training and use only CT features at inference?</p></a>
-<a id="run" href="#runsignal" data-cat="vision"><div class="art"><canvas width="1120" height="620"></canvas><span>04 / MOTION ANALYSIS</span><b>↗</b></div><div class="caption"><h3>RunSignal</h3><span>OpenCV · Motion features</span></div><p>How does a runner’s apparent size change the decision to trigger an alert?</p></a>
+<div class="heading"><h2>Selected <em>research</em><sup>04</sup></h2><div class="views"><button id="results" aria-controls="studies" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15h5M7 10h13M7 5h8"/></svg>Results</button><div class="filters" aria-label="Filter research"><button aria-pressed="true" data-filter="all">All</button><button aria-pressed="false" data-filter="medical">Medical AI</button><button aria-pressed="false" data-filter="vision">Computer vision</button></div></div></div>
+<div class="cards" id="studies">
+<a id="syn" href="#synapse" data-cat="medical"><div class="art"><canvas width="1120" height="620"></canvas><span>01 / MRI SEGMENTATION</span><b>↗</b></div><div class="caption"><h3>SYNAPSE</h3><span>PyTorch · Mixture of experts</span></div><p>Can two anatomical regions share a network without one losing accuracy?</p><div class="finding"><div class="comparison signed"><small>Shared vs. independent · Δ Dice</small><div><span>Peripheral zone</span><b>+0.064</b><i style="--pct:32%"></i></div><div><span>Transition zone</span><b>−0.073</b><i style="--pct:36.5%"></i></div></div><div><h4>Sharing helped one zone and hurt the other.</h4><p>With the original loss, the two regions moved in opposite directions. The test set had just seven MRI volumes.</p></div><span aria-hidden="true">↗</span></div></a>
+<a id="par" href="#parallax" data-cat="vision"><div class="art"><canvas width="1120" height="620"></canvas><span>02 / 3D VISION</span><b>↗</b></div><div class="caption"><h3>PARALLAX</h3><span>PyTorch · Camera geometry</span></div><p>When does better depth estimation help two cameras match the same person?</p><div class="finding"><div class="comparison"><small>Depth error · cm</small><div><span>Constant depth</span><b>41.75</b><i style="--pct:83.5%"></i></div><div><span>Network</span><b>26.06</b><i style="--pct:52.12%"></i></div></div><div><h4>Better depth didn’t guarantee better matches.</h4><p>Across 548 matched detections, the network reduced depth error. Epipolar matching still beat 3D distance on F1, 0.195 to 0.158.</p></div><span aria-hidden="true">↗</span></div></a>
+<a id="liv" href="#liverdistill" data-cat="medical"><div class="art"><canvas width="1120" height="620"></canvas><span>03 / MULTIMODAL LEARNING</span><b>↗</b></div><div class="caption"><h3>LiverDistill</h3><span>PyTorch · Distillation</span></div><p>Can a model learn from blood tests during training and use only CT features at inference?</p><div class="finding"><div class="comparison cohort"><small>CT radiomics and blood tests</small><strong>233</strong> patients <strong>5</strong> folds</div><div><h4>Adding blood tests to the teacher showed no clear advantage.</h4><p>Both students saw only CT features. The original prediction files are unavailable, so the demo illustrates the method.</p></div><span aria-hidden="true">↗</span></div></a>
+<a id="run" href="#runsignal" data-cat="vision"><div class="art"><canvas width="1120" height="620"></canvas><span>04 / MOTION ANALYSIS</span><b>↗</b></div><div class="caption"><h3>RunSignal</h3><span>OpenCV · Motion features</span></div><p>How does a runner’s apparent size change the decision to trigger an alert?</p><div class="finding"><div class="comparison"><small>Changing scale · runs detected</small><div><span>Raw speed</span><b>4 / 36</b><i style="--pct:11.11%"></i></div><div><span>Normalized</span><b>27 / 36</b><i style="--pct:75%"></i></div></div><div><h4>Apparent size changed the running alert.</h4><p>Normalizing speed by apparent motion height recovered more runs in these single-person clips. Continuous video remains untested.</p></div><span aria-hidden="true">↗</span></div></a>
 </div></section>
 <section class="wrap block split" id="about"><div><div class="label">About me</div><h2>From images<br>to <em>evidence.</em></h2></div>
 <div><p>I’m Jawad, a computer science graduate studying biometrics and intelligent vision at Université Paris-Est Créteil. I’m drawn to experiments where the average score hides something important.</p><p>At Groupe Vital, I investigate monitoring alerts and hand incidents over to the next shift. That experience shapes the questions I ask about false alarms in my research.</p>
 <dl><dt>2025 – 2027</dt><dd>MSc · Biometrics and Intelligent Vision<small>Université Paris-Est Créteil</small></dd><dt>2025 – Present</dt><dd>IT Operations Technician<small>Groupe Vital</small></dd><dt>2023 – 2025</dt><dd>BS · Computer Science<small>University of Balamand</small></dd></dl>
 <a class="cv" download href="Jawad_Hillani_CV.pdf">Download CV <svg><use href="#dl"/></svg></a></div></section>
 <section class="wrap block" id="contact"><div class="label status"><i></i> Contact</div><h2>Let’s talk <em>research.</em></h2>
-<div class="actions"><a href="mailto:jawadhillani@gmail.com">jawadhillani@gmail.com <svg><use href="#out"/></svg></a><button id="copy">Copy email</button></div></section>
+<div class="reach">
+<div><span class="label">Email</span><a href="mailto:jawadhillani@gmail.com">jawadhillani@gmail.com <svg><use href="#out"/></svg></a><button id="copy" aria-live="polite">Copy email</button></div>
+<div><span class="label">Phone</span><a href="tel:+33743530154">+33 7 43 53 01 54 <svg><use href="#out"/></svg></a><button id="copyPhone" aria-live="polite">Copy number</button></div>
+</div></section>
 </main><footer class="wrap"><span>© Jawad Hillani · 2026</span><button id="credits">Sources &amp; credits</button><a href="#top">Back to top ↑</a></footer>
 <dialog id="labView" aria-labelledby="labName">
-<div class="labTop"><span class="labBrand"><img src="assets/mark.svg" width="32" alt="">Hillani <i>/</i> 3D Lab</span><button id="exitLab">Exit lab &nbsp; ×</button></div>
+<div class="labTop"><span class="labBrand"><img src="assets/mark.svg?v=4" width="32" alt="">Hillani <i>/</i> 3D Lab</span><button id="exitLab">Exit lab &nbsp; ×</button></div>
 <div class="labLayout">
 <div class="viewport">
 <canvas id="space" tabindex="0" aria-label="Interactive scan. Drag or use arrow keys to rotate."></canvas>
@@ -72,5 +77,5 @@
 <small>Reference scan by <a href="https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/LeePerrySmith">Lee Perry-Smith</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Sampled and rendered as points.</small>
 </aside></div></dialog>
 <dialog id="study"><div class="dialogbar"><span class="label" id="crumb"></span><button id="share">Copy experiment link</button><button aria-label="Close" id="close">Close &nbsp; ×</button></div><div id="body"></div><div class="studyfoot"><button id="prevStudy">← Previous project</button><button id="nextStudy">Next project →</button></div></dialog>
-<script src="assets/geometry.js"></script><script src="assets/experiments.js"></script><script src="assets/bust.js"></script><script src="art.js?v=3"></script><script src="assets/dice.js?v=3"></script><script src="lab.js?v=3"></script><script src="site.js?v=3"></script>
+<script src="assets/geometry.js"></script><script src="assets/experiments.js"></script><script src="assets/bust.js"></script><script src="portrait.js?v=4"></script><script src="art.js?v=4"></script><script src="assets/dice.js?v=4"></script><script src="lab.js?v=4"></script><script src="site.js?v=4"></script>
 </body></html>
