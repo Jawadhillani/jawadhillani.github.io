@@ -4,12 +4,12 @@
 <title>Jawad Hillani — Computer Vision & Medical AI</title>
 <link rel="canonical" href="https://jawadhillani.github.io/">
 <meta property="og:title" content="Jawad Hillani — Computer Vision & Medical AI">
-<meta property="og:description" content="Explore four interactive studies, from MRI segmentation to motion analysis.">
+<meta property="og:description" content="Explore five interactive studies, from MRI segmentation to motion analysis.">
 <meta property="og:image" content="https://jawadhillani.github.io/preview.jpg">
 <meta property="og:url" content="https://jawadhillani.github.io/">
 <meta name="description" content="Jawad Hillani’s research portfolio. Interactive experiments in medical segmentation, multimodal learning, 3D vision and motion analysis.">
 <link rel="icon" href="assets/mark.svg?v=4"><link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="lab.css?v=4"><link rel="stylesheet" href="home.css?v=4"><script>try{if(localStorage.jhTheme==='day')document.documentElement.dataset.theme='day'}catch{}</script></head>
+<link rel="stylesheet" href="lab.css?v=4"><link rel="stylesheet" href="home.css?v=5"><script>try{if(localStorage.jhTheme==='day')document.documentElement.dataset.theme='day'}catch{}</script></head>
 <body id="top">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
@@ -36,7 +36,17 @@
 <span class="hint label">↔ &nbsp; Drag to rotate</span></figure>
 </section>
 <section class="wrap block" id="research">
-<div class="heading"><h2>Selected <em>research</em><sup>04</sup></h2><div class="views"><button id="results" aria-controls="studies" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15h5M7 10h13M7 5h8"/></svg>Results</button><div class="filters" aria-label="Filter research"><button aria-pressed="true" data-filter="all">All</button><button aria-pressed="false" data-filter="medical">Medical AI</button><button aria-pressed="false" data-filter="vision">Computer vision</button></div></div></div>
+<div class="heading"><h2>Selected <em>research</em><sup>05</sup></h2><div class="views"><button id="results" aria-controls="studies" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15h5M7 10h13M7 5h8"/></svg>Results</button><div class="filters" aria-label="Filter research"><button aria-pressed="true" data-filter="all">All</button><button aria-pressed="false" data-filter="medical">Medical AI</button><button aria-pressed="false" data-filter="vision">Computer vision</button></div></div></div>
+<article id="synapse-ii">
+<div><span class="label">SYNAPSE II　/　30 prostate MRI scans</span>
+<h3>Which MRI slices deserve review?</h3>
+<p>Choose one fifth of each scan. Compare four ways to find segmentation errors, then see which missed regions slip through.</p>
+<div class="study-links"><a href="https://jawadhillani.github.io/SYNAPSE-II/site/review.html">Try slice review ↗</a><a href="https://jawadhillani.github.io/SYNAPSE-II/">Full study ↗</a><a href="https://github.com/Jawadhillani/SYNAPSE-II">GitHub ↗</a></div></div>
+<div class="slice-chart"><span class="label">Transition zone / Errors found by mask area</span>
+<div>Excess voxels <b style="--pct:42.4%">42.4%</b></div>
+<div>Random review <b style="--pct:20.5%">20.5%</b></div>
+<div>Missed voxels <b style="--pct:12.3%">12.3%</b></div></div>
+</article>
 <div class="cards" id="studies">
 <a id="syn" href="#synapse" data-cat="medical"><div class="art"><canvas width="1120" height="620"></canvas><span>01 / MRI SEGMENTATION</span><b>↗</b></div><div class="caption"><h3>SYNAPSE</h3><span>PyTorch · Mixture of experts</span></div><p>Can two anatomical regions share a network without one losing accuracy?</p><div class="finding"><div class="comparison signed"><small>Shared vs. independent · Δ Dice</small><div><span>Peripheral zone</span><b>+0.064</b><i style="--pct:32%"></i></div><div><span>Transition zone</span><b>−0.073</b><i style="--pct:36.5%"></i></div></div><div><h4>Sharing helped one zone and hurt the other.</h4><p>With the original loss, the two regions moved in opposite directions. The test set had just seven MRI volumes.</p></div><span aria-hidden="true">↗</span></div></a>
 <a id="par" href="#parallax" data-cat="vision"><div class="art"><canvas width="1120" height="620"></canvas><span>02 / 3D VISION</span><b>↗</b></div><div class="caption"><h3>PARALLAX</h3><span>PyTorch · Camera geometry</span></div><p>When does better depth estimation help two cameras match the same person?</p><div class="finding"><div class="comparison"><small>Depth error · cm</small><div><span>Constant depth</span><b>41.75</b><i style="--pct:83.5%"></i></div><div><span>Network</span><b>26.06</b><i style="--pct:52.12%"></i></div></div><div><h4>Better depth didn’t guarantee better matches.</h4><p>Across 548 matched detections, the network reduced depth error. Epipolar matching still beat 3D distance on F1, 0.195 to 0.158.</p></div><span aria-hidden="true">↗</span></div></a>
